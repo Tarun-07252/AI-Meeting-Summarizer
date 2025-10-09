@@ -1,0 +1,27 @@
+UserRepository.java
+package com.meeting.summarizer.repository;
+
+import com.meeting.summarizer.model.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UserRepository extends JpaRepository<User, Long> {}
+
+
+
+MeetingRepository.java
+package com.meeting.summarizer.repository;
+
+import com.meeting.summarizer.model.Meeting;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MeetingRepository extends JpaRepository<Meeting, Long> {}
+
+
+
+SummaryRepository.java
+package com.meeting.summarizer.repository;
+
+import com.meeting.summarizer.model.Summary;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface SummaryRepository extends JpaRepository<Summary, Long> {}
