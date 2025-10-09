@@ -1,0 +1,26 @@
+app.py
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class AudioRequest(BaseModel):
+    audio_url: str
+
+@app.post("/summarize")
+def summarize(request: AudioRequest):
+    # Dummy summarization logic
+    return {"summary": "This is a sample summary", "accuracy": 0.95}
+
+
+requirements.txt
+fastapi
+uvicorn
+pydantic
+
+Dockerfile
+FROM python:3.10
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
