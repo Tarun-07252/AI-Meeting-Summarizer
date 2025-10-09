@@ -1,0 +1,20 @@
+package com.meeting.summarizer.controller;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.ResponseEntity;
+import com.meeting.summarizer.model.Summary;
+import com.meeting.summarizer.service.AIService;
+
+@RestController
+@RequestMapping("/api/meetings")
+public class MeetingController {
+
+    @Autowired
+    private AIService aiService;
+
+    @PostMapping("/upload")
+    public ResponseEntity<Summary> uploadAudio(@RequestParam String audioUrl) {
+        Summary result = aiService.summarizeAudio(audioUrl);
+        return ResponseEntity.ok(result);
+    }
+}
