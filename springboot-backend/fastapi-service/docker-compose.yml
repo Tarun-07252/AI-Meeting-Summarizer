@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: meetingdb
+    ports:
+      - "3306:3306"
+
+  fastapi:
+    build: ./fastapi-service
+    ports:
+      - "8000:8000"
+
+  springboot:
+    build: ./springboot-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+      - fastapi
