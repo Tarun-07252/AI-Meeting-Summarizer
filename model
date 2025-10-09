@@ -1,0 +1,81 @@
+User.java
+
+package com.meeting.summarizer.model;
+
+import jakarta.persistence.*;
+
+@Entity
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String email;
+    private String authType; // GOOGLE or MANUAL
+
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    public String getAuthType() { return authType; }
+    public void setAuthType(String authType) { this.authType = authType; }
+}
+
+Meeting.java
+package com.meeting.summarizer.model;
+
+import jakarta.persistence.*;
+import java.util.Date;
+
+@Entity
+public class Meeting {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String title;
+    private String audioUrl;
+    private Date createdAt;
+
+    @ManyToOne
+    private User user;
+
+  
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getAudioUrl() { return audioUrl; }
+    public void setAudioUrl(String audioUrl) { this.audioUrl = audioUrl; }
+    public Date getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Date createdAt) { this.createdAt = createdAt; }
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
+}
+
+Summary.java
+package com.meeting.summarizer.model;
+
+import jakarta.persistence.*;
+
+@Entity
+public class Summary {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String transcriptText;
+    private String summaryText;
+    private double accuracy;
+
+  
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getTranscriptText() { return transcriptText; }
+    public void setTranscriptText(String transcriptText) { this.transcriptText = transcriptText; }
+    public String getSummaryText() { return summaryText; }
+    public void setSummaryText(String summaryText) { this.summaryText = summaryText; }
+    public double getAccuracy() { return accuracy; }
+    public void setAccuracy(double accuracy) { this.accuracy = accuracy; }
+}
