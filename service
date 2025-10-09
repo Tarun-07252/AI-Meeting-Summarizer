@@ -1,0 +1,14 @@
+package com.meeting.summarizer.service;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import com.meeting.summarizer.model.Summary;
+
+@Service
+public class AIService {
+    private final RestTemplate restTemplate = new RestTemplate();
+
+    public Summary summarizeAudio(String audioUrl) {
+        String fastApiUrl = "http://fastapi:8000/summarize";
+        return restTemplate.postForObject(fastApiUrl, audioUrl, Summary.class);
+    }
+}
