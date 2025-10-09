@@ -1,0 +1,23 @@
+AI-Meeting-Summarizer/
+├── springboot-backend/
+│   ├── src/
+│   │   └── main/java/com/meeting/summarizer/
+│   │       ├── controller/MeetingController.java
+│   │       ├── model/User.java
+│   │       ├── model/Meeting.java
+│   │       ├── model/Summary.java
+│   │       ├── repository/UserRepository.java
+│   │       ├── repository/MeetingRepository.java
+│   │       ├── repository/SummaryRepository.java
+│   │       └── service/AIService.java
+│   ├── src/main/resources/application.properties
+│   ├── pom.xml
+│   └── Dockerfile
+│
+├── fastapi-service/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── docker-compose.yml
+└── README.md
